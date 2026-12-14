@@ -17,7 +17,7 @@ Estado: **etapas 1 (Sol) y 2 (Luna, eclipses, calendario y mareas teóricas) imp
 
 ## 2. Fuentes de referencia
 
-Los libros están en `~/Documentos/Algoritmos Astronómicos/` (uso privado de referencia para implementar código propio, ver nota de copyright abajo). **No se distribuyen con el repositorio.**
+Los libros están en `~/Documentos/Biblioteca/Ciencias/Astrodinámica/Algoritmos Astronómicos/` (uso privado de referencia para implementar código propio, ver nota de copyright abajo). **No se distribuyen con el repositorio.**
 
 Fuente primaria:
 
