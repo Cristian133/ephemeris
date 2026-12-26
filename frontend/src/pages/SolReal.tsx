@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { getSunshine } from '../api/client'
 import type { SunshineResponse } from '../api/types'
 import { ExportButtons } from '../components/ExportButtons'
+import { PageIntro } from '../components/PageIntro'
 import { PeriodControls } from '../components/PeriodControls'
 import { MonthlyBandChart } from '../components/charts/MonthlyBandChart'
 import { useLocation } from '../context/LocationContext'
@@ -27,30 +28,31 @@ export default function SolReal() {
       <section>
         <h1 style={{ marginBottom: '0.25rem' }}>Sol real</h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-        <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          Horas de sol frente a la duración astronómica del día (orto a ocaso). La insolación
-          relativa es qué parte del día con Sol sobre el horizonte llega a brillar.
-        </p>
-        <p
-          style={{
-            margin: '0 0 1rem',
-            fontSize: '0.8rem',
-            color: 'var(--text-secondary)',
-            borderLeft: '3px solid var(--series-2)',
-            paddingLeft: '0.75rem',
-          }}
+        <PageIntro
+          details={
+            <>
+              <p>
+                Las horas de sol que modela el reanálisis directamente quedaron entre un 29 % y un 84 %
+                por encima de lo medido con heliógrafo en 19 de 20 estaciones de Argentina, España,
+                Japón y Hong Kong, y más del doble en Ushuaia. Por eso se estiman desde la radiación,
+                que el reanálisis reproduce mejor (relación de Ångström-Prescott con a ={' '}
+                {data?.angstrom_a ?? 0.27} y b = {data?.angstrom_b ?? 0.51}, calibrados con esas veinte
+                estaciones).
+              </p>
+              <p>
+                El error del 9 % es de validación cruzada, con peores casos en Ushuaia (un 31 % por
+                encima), Sapporo (18 % por encima), Kagoshima (15 % por debajo) y Tokio (14 % por
+                debajo). La relación cambia con el clima: un ajuste hecho solo con Argentina y Madrid
+                subestimaba 11 % en Asia. No está comprobada en trópico húmedo continental ni en
+                desierto.
+              </p>
+            </>
+          }
         >
-          Las horas de sol que modela el reanálisis directamente quedaron entre un 29 % y un 84 %
-          por encima de lo medido con heliógrafo en 19 de 20 estaciones de Argentina, España, Japón y
-          Hong Kong, y más del doble en Ushuaia. Por eso aquí se{' '}
-          <strong>estiman a partir de la radiación</strong>, que el reanálisis reproduce mejor
-          (relación de Ångström-Prescott con a = {data?.angstrom_a ?? 0.27} y b ={' '}
-          {data?.angstrom_b ?? 0.51}, calibrados con esas veinte estaciones). En validación cruzada
-          el error anual medio fue de un 9 %, con peores casos en Ushuaia (un 31 % por encima),
-          Sapporo (18 % por encima), Kagoshima (15 % por debajo) y Tokio (14 % por debajo). La
-          relación cambia con el clima: un ajuste hecho solo con Argentina y Madrid subestimaba 11 %
-          en Asia. No está comprobada en trópico húmedo continental ni en desierto.
-        </p>
+          Horas de sol frente a la duración astronómica del día. La insolación relativa es qué parte
+          del día con Sol sobre el horizonte llega a brillar. Son una{' '}
+          <strong>estimación a partir de la radiación</strong>, con un error anual medio de un 9 %.
+        </PageIntro>
         <PeriodControls
           firstYear={q.firstYear}
           lastYear={q.lastYear}

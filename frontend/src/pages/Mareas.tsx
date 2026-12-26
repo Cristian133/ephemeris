@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ApiError, getTides } from '../api/client'
 import type { TideDayResponse } from '../api/types'
 import { ExportButtons } from '../components/ExportButtons'
+import { PageIntro } from '../components/PageIntro'
 import { TideChart } from '../components/charts/TideChart'
 import { useDate } from '../context/DateContext'
 import { useLocation } from '../context/LocationContext'
@@ -39,13 +40,21 @@ export default function Mareas() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Mareas teóricas</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-        Marea de equilibrio: la deformación que produciría la atracción de la Luna y el Sol sobre un
-        océano que cubriera toda la Tierra. Muestra cuándo y cuánto tiran los astros, y el ciclo de
-        mareas vivas y muertas. <strong>No es la altura de la marea real de un puerto</strong>: esa
-        depende de la forma de las cuencas, la profundidad y la costa, y puede ser varias veces
-        mayor o menor, y llegar horas antes o después.
-      </p>
+      <PageIntro
+        details={
+          <>
+            <p>
+              Es la marea de equilibrio: la deformación que produciría la atracción de la Luna y el Sol
+              sobre un océano que cubriera toda la Tierra. La marea real depende de la forma de las
+              cuencas, la profundidad y la costa: puede ser varias veces mayor o menor, y llegar horas
+              antes o después.
+            </p>
+          </>
+        }
+      >
+        Cuándo y cuánto tiran la Luna y el Sol, y el ciclo de mareas vivas y muertas.{' '}
+        <strong>No es la altura de la marea real de un puerto.</strong>
+      </PageIntro>
 
       {error && <p style={{ color: 'var(--series-2)' }}>{error}</p>}
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, getIrradiance } from '../api/client'
 import type { IrradianceResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { useDate } from '../context/DateContext'
 import { formatTime } from '../utils/date'
@@ -35,11 +36,11 @@ export default function Irradiancia() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Irradiancia</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         Modelo teórico de cielo despejado (Ineichen y Perez) sobre una superficie horizontal, con
         luz directa y difusa pero sin nubosidad. Es una estimación del potencial solar, no un
         dimensionamiento fotovoltaico.
-      </p>
+      </PageIntro>
 
       <SkyModelControls sky={sky} onChange={setSky} />
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError, getEaster } from '../api/client'
 import type { EasterResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 
 const YEARS_SHOWN = 10
 
@@ -38,11 +39,11 @@ export default function Pascua() {
   return (
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Pascua</h1>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         La Pascua occidental se calcula en el calendario gregoriano. La ortodoxa se calcula en el
         calendario juliano (columna "juliano") y se muestra además su fecha equivalente en el
         calendario gregoriano. No depende de la ubicación.
-      </p>
+      </PageIntro>
 
       <label style={{ display: 'block', marginBottom: '1rem' }}>
         Desde el año:{' '}

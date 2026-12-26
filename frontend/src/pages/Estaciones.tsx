@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError, getAnnualSun, getSeasons } from '../api/client'
 import type { AnnualSunResponse, SeasonsResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { formatDateTime } from '../utils/date'
 
@@ -64,10 +65,10 @@ export default function Estaciones() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Estaciones del año</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         Horarios en hora local del lugar ({location.timezone}). Las estaciones se nombran según el
         hemisferio {southern ? 'sur' : 'norte'}.
-      </p>
+      </PageIntro>
 
       <label style={{ display: 'block', marginBottom: '1rem' }}>
         Año:{' '}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError, getSolarNoon } from '../api/client'
 import type { SolarNoonResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { useDate } from '../context/DateContext'
 import { formatTime } from '../utils/date'
@@ -30,9 +31,9 @@ export default function Mediodia() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Mediodía solar</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         Horarios en hora local del lugar ({location.timezone})
-      </p>
+      </PageIntro>
 
       {error && <p style={{ color: 'var(--series-2)' }}>{error}</p>}
 

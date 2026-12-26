@@ -1,30 +1,13 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation as useRouterLocation, useSearchParams } from 'react-router-dom'
+import { Outlet, useSearchParams } from 'react-router-dom'
 import { LocationExtras } from './LocationExtras'
 import { LocationSearch } from './LocationSearch'
+import { NavMenu } from './NavMenu'
 import { ThemeToggle } from './ThemeToggle'
 import { useLocation } from '../context/LocationContext'
 import { useDate } from '../context/DateContext'
 import { shiftDateIso, todayIso } from '../utils/date'
 import { buildUrlParams } from '../utils/urlState'
-
-const NAV_ITEMS = [
-  { to: '/', label: 'Horas de sol' },
-  { to: '/trayectoria', label: 'Trayectoria' },
-  { to: '/mediodia', label: 'Mediodía' },
-  { to: '/irradiancia', label: 'Irradiancia' },
-  { to: '/crepusculos', label: 'Crepúsculos' },
-  { to: '/estaciones', label: 'Estaciones' },
-  { to: '/panel', label: 'Panel solar' },
-  { to: '/luna', label: 'Luna' },
-  { to: '/eclipses', label: 'Eclipses' },
-  { to: '/mareas', label: 'Mareas' },
-  { to: '/pascua', label: 'Pascua' },
-  { to: '/lluvia', label: 'Lluvia' },
-  { to: '/nubosidad', label: 'Nubosidad' },
-  { to: '/sol-real', label: 'Sol real' },
-  { to: '/radiacion-real', label: 'Radiación real' },
-]
 
 const smallButtonStyle = {
   padding: '0.4rem 0.6rem',
@@ -39,7 +22,6 @@ const smallButtonStyle = {
 export function Layout() {
   const { location } = useLocation()
   const { date, setDate } = useDate()
-  const { search } = useRouterLocation()
   const [, setSearchParams] = useSearchParams()
   const [linkCopied, setLinkCopied] = useState(false)
 
@@ -61,42 +43,13 @@ export function Layout() {
 
   return (
     <div style={{ minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
-      <header
-        style={{
-          borderBottom: '1px solid var(--gridline)',
-          background: 'var(--surface-1)',
-          padding: '0.75rem 1rem',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: '1rem',
-        }}
-      >
-        <strong style={{ fontSize: '1.1rem' }}>☀️ Ephemeris</strong>
+      <header className="app-header">
+        <strong style={{ fontSize: '1.1rem', whiteSpace: 'nowrap' }}>☀️ Ephemeris</strong>
 
-        <nav style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap' }}>
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={{ pathname: item.to, search }}
-              end={item.to === '/'}
-              style={({ isActive }) => ({
-                padding: '0.4rem 0.75rem',
-                borderRadius: '0.375rem',
-                textDecoration: 'none',
-                color: isActive ? '#fff' : 'var(--text-primary)',
-                background: isActive ? 'var(--series-1)' : 'transparent',
-                fontWeight: isActive ? 600 : 400,
-              })}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+        <NavMenu />
 
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Fecha</span>
+        <div className="app-controls">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
             <button
               type="button"
               style={smallButtonStyle}

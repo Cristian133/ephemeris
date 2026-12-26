@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, getAnnualSun, getDailySun } from '../api/client'
 import type { AnnualSunResponse, DailySunResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { useDate } from '../context/DateContext'
 import { formatTime } from '../utils/date'
@@ -47,9 +48,9 @@ export default function HorasDeSol() {
       <section>
         <h1 style={{ marginBottom: '0.25rem' }}>Horas de sol</h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-        <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+        <PageIntro>
           Horarios en hora local del lugar ({location.timezone})
-        </p>
+        </PageIntro>
 
         {dailyError && <p style={{ color: 'var(--series-2)' }}>{dailyError}</p>}
 
