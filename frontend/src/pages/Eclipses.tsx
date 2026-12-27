@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError, getEclipses } from '../api/client'
 import type { EclipsesResponse, LunarEclipseItem, SolarEclipseItem } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { formatDateTime, formatTime } from '../utils/date'
 import { LUNAR_ECLIPSE_LABELS, SOLAR_ECLIPSE_LABELS } from '../utils/moon'
@@ -57,13 +58,20 @@ export default function Eclipses() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Eclipses</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-        Horarios en hora local del lugar ({timezone}). Son las condiciones globales de cada eclipse
-        (instante del máximo, tipo y magnitud); las circunstancias locales de un eclipse solar
-        (horas de contacto, porcentaje de cobertura en tu ciudad) requieren elementos besselianos y
-        no se calculan acá. Los eclipses de Luna se ven desde cualquier lugar donde la Luna esté
-        sobre el horizonte.
-      </p>
+      <PageIntro
+        details={
+          <>
+            <p>
+              Las circunstancias locales de un eclipse solar (horas de contacto, porcentaje de
+              cobertura en tu ciudad) requieren elementos besselianos y no se calculan acá. Los
+              eclipses de Luna se ven desde cualquier lugar donde la Luna esté sobre el horizonte.
+            </p>
+          </>
+        }
+      >
+        Eclipses del año con su instante máximo, tipo y magnitud, en hora local del lugar
+        ({timezone}). Los de Sol son condiciones globales: no indican si se ven desde tu ciudad.
+      </PageIntro>
 
       <label style={{ display: 'block', marginBottom: '1.5rem' }}>
         Año:{' '}

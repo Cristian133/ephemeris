@@ -14,6 +14,7 @@ import type {
 } from '../api/types'
 import { ExportButtons } from '../components/ExportButtons'
 import { MoonDisc } from '../components/MoonDisc'
+import { PageIntro } from '../components/PageIntro'
 import { SunPathChart } from '../components/charts/SunPathChart'
 import { useDate } from '../context/DateContext'
 import { useLocation } from '../context/LocationContext'
@@ -90,9 +91,9 @@ export default function Luna() {
       <section>
         <h1 style={{ marginBottom: '0.25rem' }}>Luna</h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-        <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+        <PageIntro>
           Horarios en hora local del lugar ({timezone}). La fase se da al mediodía local.
-        </p>
+        </PageIntro>
 
         {error && <p style={{ color: 'var(--series-2)' }}>{error}</p>}
 

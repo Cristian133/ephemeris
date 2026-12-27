@@ -79,7 +79,7 @@ export function LocationSearch() {
   }
 
   return (
-    <div ref={containerRef} style={{ position: 'relative', minWidth: '16rem' }}>
+    <div ref={containerRef} style={{ position: 'relative', flex: '1 1 12rem', minWidth: '10rem', maxWidth: '20rem' }}>
       <input
         type="text"
         value={query}
@@ -96,7 +96,8 @@ export function LocationSearch() {
         aria-label="Buscar ubicación"
         style={{
           width: '100%',
-          padding: '0.5rem 0.75rem',
+          padding: '0.4rem 0.6rem',
+          textOverflow: 'ellipsis',
           borderRadius: '0.375rem',
           border: `1px solid var(--axis)`,
           background: 'var(--surface-1)',

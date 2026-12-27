@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, getSeasons, getTrajectory } from '../api/client'
 import type { TrajectoryResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { useDate } from '../context/DateContext'
 import { formatTime } from '../utils/date'
@@ -75,10 +76,10 @@ export default function Trayectoria() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Trayectoria solar</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         Posición del sol a lo largo del día: el centro es el cenit (90° de altitud), el borde es
         el horizonte. Pasá el mouse sobre la curva para ver hora, altitud y dirección.
-      </p>
+      </PageIntro>
 
       <label style={{ display: 'block', marginBottom: '1rem' }}>
         <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />{' '}

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { getRealIrradiance } from '../api/client'
 import type { IrradianceRealResponse } from '../api/types'
 import { ExportButtons } from '../components/ExportButtons'
+import { PageIntro } from '../components/PageIntro'
 import { PeriodControls } from '../components/PeriodControls'
 import { MonthlyBandChart } from '../components/charts/MonthlyBandChart'
 import { useLocation } from '../context/LocationContext'
@@ -27,38 +28,43 @@ export default function RadiacionReal() {
       <section>
         <h1 style={{ marginBottom: '0.25rem' }}>Radiación real</h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-        <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          Energía solar global sobre una superficie horizontal, según el reanálisis ERA5, frente a la
-          que llegaría con cielo despejado. El índice de claridad es el cociente: 1 sería un cielo
-          limpio y baja con las nubes y la turbidez. En la Pampa Húmeda, la distribución de días
-          según su claridad coincide con la medida por una red de piranómetros dentro de 4 puntos
-          porcentuales y la radiación media puede salir algo alta. <strong>En Hong Kong, con
-          monzón y aire con aerosoles, ERA5 dio un 19 % más de radiación que lo medido</strong>:
-          el sesgo depende de la región. No está contrastada en zonas montañosas.
-        </p>
-        {data && (
+        <PageIntro
+          details={
+            <>
+              <p>
+                El sesgo depende de la región. En la Pampa Húmeda, la distribución de días según su claridad coincide con la medida por
+                una red de piranómetros dentro de 4 puntos porcentuales, y la radiación media puede
+                salir algo alta. En Hong Kong, con monzón y aire con aerosoles, ERA5 dio un 19 % más
+                que lo medido. No está contrastada en zonas montañosas.
+              </p>
+              {data && data.elevation_source !== 'default' && (
+                <p>
+                  El cielo despejado se calculó a{' '}
+                  {data.elevation_m.toLocaleString('es-AR', { maximumFractionDigits: 0 })} m de altitud
+                  {data.elevation_source === 'cell' && ' (la que informa la fuente para la celda)'} y con
+                  turbidez típica (Linke {data.linke_turbidity}).
+                </p>
+              )}
+            </>
+          }
+        >
+          Energía solar que llega a una superficie horizontal según el reanálisis ERA5, frente a la de
+          un cielo despejado. El índice de claridad es el cociente entre ambas: más cerca de 1, menos
+          nubes.
+        </PageIntro>
+        {data?.elevation_source === 'default' && (
           <p
             style={{
               margin: '0 0 1rem',
-              fontSize: '0.8rem',
+              fontSize: '0.85rem',
               color: 'var(--text-secondary)',
-              borderLeft: `3px solid ${data.elevation_source === 'default' ? 'var(--series-2)' : 'var(--axis)'}`,
+              borderLeft: '3px solid var(--series-2)',
               paddingLeft: '0.75rem',
             }}
           >
-            {data.elevation_source === 'default' ? (
-              <>
-                <strong>Ojo:</strong> no se pudo obtener la altitud de la celda y el cielo despejado
-                se calculó a nivel del mar. En un lugar alto el techo real es mayor y el índice de
-                claridad, menor que el que se muestra.
-              </>
-            ) : (
-              <>
-                El cielo despejado se calculó a {data.elevation_m.toLocaleString('es-AR', { maximumFractionDigits: 0 })} m
-                de altitud (la que informa la fuente para la celda) y con turbidez típica (Linke{' '}
-                {data.linke_turbidity}).
-              </>
-            )}
+            <strong>Ojo:</strong> no se pudo obtener la altitud de la celda y el cielo despejado se
+            calculó a nivel del mar. En un lugar alto el techo real es mayor y el índice de claridad,
+            menor que el que se muestra.
           </p>
         )}
         <PeriodControls

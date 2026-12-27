@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ApiError, getTwilight } from '../api/client'
 import type { AltitudeCrossing, TwilightResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { useDate } from '../context/DateContext'
 import { formatTime, localHours } from '../utils/date'
@@ -152,10 +153,10 @@ export default function Crepusculos() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Crepúsculos y horas especiales</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         Horarios en hora local del lugar ({timezone}). Crepúsculos según el Sol esté 6°, 12° o 18° bajo
         el horizonte; hora azul entre -6° y -4°, hora dorada entre -4° y +6° de altitud.
-      </p>
+      </PageIntro>
 
       {error && <p style={{ color: 'var(--series-2)' }}>{error}</p>}
 

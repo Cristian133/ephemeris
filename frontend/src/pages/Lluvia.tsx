@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { getRain } from '../api/client'
 import type { RainResponse } from '../api/types'
 import { ExportButtons } from '../components/ExportButtons'
+import { PageIntro } from '../components/PageIntro'
 import { PeriodControls } from '../components/PeriodControls'
 import { MonthlyBandChart } from '../components/charts/MonthlyBandChart'
 import { RainYearlyChart } from '../components/charts/RainYearlyChart'
@@ -26,16 +27,25 @@ export default function Lluvia() {
       <section>
         <h1 style={{ marginBottom: '0.25rem' }}>Lluvia</h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-        <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          Estadísticas del período elegido, a partir del reanálisis ERA5: el valor típico de una
-          celda de unos 25 km, no el de una estación. Contrastado con 20 estaciones, en ciudades
-          llanas el total anual suele quedar entre -15 % y +17 % (en la mayoría de las japonesas,
-          entre -9 % y +9 %).{' '}
-          <strong>En zonas montañosas, áridas o subpolares sobreestima mucho</strong>: en Mendoza y
-          Salta dio de 2 a 3 veces lo medido, y en Ushuaia un 84 % más. En zonas de monzón y
-          tifones subestima: Hong Kong -28 % y Naha -19 %. La primera consulta de un lugar puede
-          tardar unos segundos; después queda guardada.
-        </p>
+        <PageIntro
+          details={
+            <>
+              <p>
+                Contrastada con 20 estaciones, en ciudades llanas el total anual suele quedar entre
+                -15 % y +17 % (en la mayoría de las japonesas, entre -9 % y +9 %). En Mendoza y Salta
+                dio de 2 a 3 veces lo medido, y en Ushuaia un 84 % más. En zonas de monzón y tifones
+                subestima: Hong Kong -28 % y Naha -19 %.
+              </p>
+              <p>
+                La primera consulta de un lugar puede tardar unos segundos; después queda guardada.
+              </p>
+            </>
+          }
+        >
+          Lluvia del período según el reanálisis ERA5: el valor típico de una celda de unos 25 km, no
+          el de una estación.{' '}
+          <strong>En zonas montañosas, áridas o subpolares sobreestima mucho.</strong>
+        </PageIntro>
         <PeriodControls
           firstYear={q.firstYear}
           lastYear={q.lastYear}

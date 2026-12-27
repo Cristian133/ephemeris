@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ApiError, getPanel } from '../api/client'
 import type { PanelResponse } from '../api/types'
+import { PageIntro } from '../components/PageIntro'
 import { useLocation } from '../context/LocationContext'
 import { compassLabel } from '../utils/compass'
 import { ExportButtons } from '../components/ExportButtons'
@@ -48,11 +49,11 @@ export default function PanelSolar() {
     <div>
       <h1 style={{ marginBottom: '0.25rem' }}>Panel solar óptimo</h1>
       <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>{location.displayName}</p>
-      <p style={{ margin: '0 0 1rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <PageIntro>
         Panel fijo mirando al ecuador. Modelo teórico de cielo despejado que suma luz directa,
         difusa y reflejada por el suelo, sin nubosidad ni sombras: sirve para elegir la
         orientación, no como dimensionamiento fotovoltaico.
-      </p>
+      </PageIntro>
 
       <SkyModelControls
         sky={sky}
